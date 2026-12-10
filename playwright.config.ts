@@ -33,6 +33,13 @@ export default defineConfig({
   retries: isCI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: isCI ? 1 : undefined,
+  /*
+   * Hard caps so a stuck run cannot stall an agent unseen (issue #170). The whole run
+   * stops after 30 minutes; one test after 2 minutes. A run that needs longer
+   * (e.g. --repeat-each) passes --global-timeout explicitly.
+   */
+  globalTimeout: 30 * 60_000,
+  timeout: 120_000,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: isCI ? [['github'], ['html', { open: 'never' }]] : 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
