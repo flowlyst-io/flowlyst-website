@@ -154,6 +154,8 @@ His steer (2026-07-12): *"I will handle Vercel and Neon for now because it's dan
 
 ### Project-only rules
 
+- **Time limits on long commands.** Any test, build or install command an agent runs has a hard limit: Playwright stops itself (`globalTimeout` 30 minutes, 2 minutes a test, in `playwright.config.ts`), and any other command expected to run over a few minutes is wrapped in `timeout` (e.g. `timeout 30m pnpm test:int`). A command that hits its limit is a blocker to report, never retried silently (issue #170).
+
 #### The four review invariants
 
 Four non-negotiable review invariants, checked on every visible change:
